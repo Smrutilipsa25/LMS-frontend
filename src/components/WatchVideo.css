@@ -1,0 +1,45 @@
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 25px;
+  padding: 30px;
+  background: #f5f7fa;
+  min-height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.video-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s;
+  cursor: pointer;
+}
+
+.video-card:hover {
+  transform: translateY(-5px);
+}
+
+.video-card h3 {
+  font-size: 1.2rem;
+  margin: 10px 0 5px;
+  color: #2d3436;
+}
+
+.video-card p {
+  font-size: 0.95rem;
+  color: #636e72;
+  margin-bottom: 10px;
+}
+
+.video-player {
+  width: 100%;
+  border-radius: 10px;
+  outline: none;
+  background: #000;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: 0.3s ease;
+  cursor: pointer;
+}

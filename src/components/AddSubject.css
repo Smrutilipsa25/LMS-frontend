@@ -1,0 +1,82 @@
+.add-subject-container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 30px 40px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.add-subject-container h2 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 25px;
+  font-size: 28px;
+}
+
+.subject-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.subject-form input[type="text"],
+.subject-form input[type="number"],
+.subject-form textarea,
+.subject-form select,
+.subject-form input[type="file"] {
+  padding: 12px 14px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: border-color 0.3s;
+}
+
+.subject-form input[type="text"]:focus,
+.subject-form input[type="number"]:focus,
+.subject-form textarea:focus,
+.subject-form select:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+.subject-form textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.subject-form select {
+  background-color: #fff;
+}
+
+.subject-form button {
+  padding: 12px;
+  font-size: 16px;
+  background-color: #007bff;
+  border: none;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.subject-form button:hover {
+  background-color: #0056b3;
+}
+
+.message {
+  margin-top: 20px;
+  font-weight: bold;
+  text-align: center;
+  color: green;
+}
+
+.image-preview {
+  display: block;
+  max-width: 150px;
+  height: auto;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin: 0 auto 20px auto;
+}
