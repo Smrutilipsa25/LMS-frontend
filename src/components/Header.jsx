@@ -6,12 +6,19 @@ import "./Header.css";
 function Header({ role, setRole }) {
     const navigate = useNavigate();
     const [pendingCount, setPendingCount] = useState(0);
+    const [profilePic, setProfilePic] = useState(null);
 
     const handleLogout = () => {
         localStorage.clear();
         setRole('');
         navigate('/');
     };
+    useEffect(() => {
+        const storedPic = localStorage.getItem("profilePic");
+        if (storedPic) {
+            setProfilePic(storedPic);
+        }
+    }, [role]);
 
     useEffect(() => {
         if (role === "admin") {
@@ -39,6 +46,13 @@ function Header({ role, setRole }) {
                 )}
                 {role === 'admin' && (
                     <>
+                        {profilePic && (
+                            <img
+                                src={`http://localhost:8000/profiles/${profilePic}`}
+                                alt="Profile"
+                                className="profile-pic"
+                            />
+                        )}
                         <Link to="/admin" className="nav-link">Admin Home</Link>
                         <Link to="/addCategory" className="nav-link">Add Category</Link>
                         <Link to="/addSubject" className="nav-link">Add Subject</Link>
@@ -56,6 +70,13 @@ function Header({ role, setRole }) {
                 )}
                 {role === 'user' && (
                     <>
+                        {profilePic && (
+                            <img
+                                src={`http://localhost:8000/profiles/${profilePic}`}
+                                alt="Profile"
+                                className="profile-pic"
+                            />
+                        )}
                         <Link to="/user" className="nav-link">User Home</Link>
                         <Link to="/purchasedVideos" className="nav-link">Purchased Videos</Link>
                         <button onClick={handleLogout} className="logout-btn">Logout</button>

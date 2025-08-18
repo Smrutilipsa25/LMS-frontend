@@ -6,12 +6,25 @@ import "./AllChapters.css";
 function AllChapters() {
     const { id } = useParams();
     const [chapters, setChapters] = useState([]);
-    // console.log(id);
+
     useEffect(() => {
         axios.get(`http://localhost:8000/api/fetchChapter/${id}`)
             .then(res => setChapters(res.data))
             .catch(err => console.error("Error fetching chapters", err));
     }, [id]);
+
+    // ✅ Delete Chapter
+    const handleDelete = async (chapterId) => {
+        if (window.confirm("Are you sure you want to delete this chapter?")) {
+            try {
+                await axios.delete(`http://localhost:8000/api/deleteChapter/${chapterId}`);
+                setChapters(chapters.filter(chapter => chapter._id !== chapterId));
+            } catch (err) {
+                console.error("Error deleting chapter", err);
+            }
+        }
+    };
+
     return (
         <div className="chapter-grid-container">
             <h1>Chapters</h1>
@@ -29,6 +42,14 @@ function AllChapters() {
                         />
                         <h2>{chapter.ChapterName}</h2>
                         <p>{chapter.ChapterDescription}</p>
+
+                        {/* ✅ Delete Button */}
+                        <button 
+                            className="delete-btn"
+                            onClick={() => handleDelete(chapter._id)}
+                        >
+                            🗑 Delete
+                        </button>
                     </div>
                 ))}
             </div>

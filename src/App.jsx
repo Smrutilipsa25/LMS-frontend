@@ -14,7 +14,7 @@ import PurchaseVideo from './components/PurchaseVideo'
 import ApprovePayment from './components/ApprovePayment'
 import WatchVideo from './components/WatchVideos'
 import PurchasedVideos from './components/PurchasedVideos'
-import ThemeSwitch from './components/ThemeSwitch'
+// import ThemeSwitch from './components/ThemeSwitch'
 import HomePage from './components/HomePage'
 import ChatBot from './components/ChatBot'
 function App() {
@@ -23,7 +23,7 @@ function App() {
     <>
       <BrowserRouter>
         <Header role={role} setRole={setRole}/>
-        <ThemeSwitch />
+        {/* <ThemeSwitch /> */}
         <ChatBot/>
         <Routes>
           <Route path='/' element={<HomePage setRole={setRole}/>} />

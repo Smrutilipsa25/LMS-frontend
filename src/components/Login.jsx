@@ -36,6 +36,7 @@ function Login({ setRole }) {
                 localStorage.setItem('id', res.data.id);
                 localStorage.setItem('name', res.data.name);
                 localStorage.setItem('role', res.data.role);
+                localStorage.setItem("profilePic", res.data.profilePic);
                 setRole(res.data.role);
                 alert(res.data.message);
                 switch (res.data.role) {
