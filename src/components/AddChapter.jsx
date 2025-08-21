@@ -15,7 +15,7 @@ function AddChapter() {
     const [message, setMessage] = useState("");
 
     useEffect(() => {
-        axios.get("http://localhost:8000/api/fetchSubjects")
+        axios.get("https://learning-management-system-backend-348o.onrender.com/api/fetchSubjects")
             .then((res) => {
                 setSubjects(res.data);
             })
@@ -46,7 +46,7 @@ function AddChapter() {
         data.append("ChapterThumbnail", thumbnail);
         data.append("ChapterVideo", video);
 
-        axios.post("http://localhost:8000/api/addChapter", data)
+        axios.post("https://learning-management-system-backend-348o.onrender.com/api/addChapter", data)
             .then((res) => {
                 setMessage(res.data.message);
                 setFormData({

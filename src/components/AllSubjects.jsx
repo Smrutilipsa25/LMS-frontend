@@ -21,14 +21,14 @@ function AllSubjects() {
 
   const fetchSubjects = () => {
     axios
-      .get("http://localhost:8000/api/fetchSubjects")
+      .get("https://learning-management-system-backend-348o.onrender.com/api/fetchSubjects")
       .then((response) => setSubjects(response.data))
       .catch((error) => console.error("error fetching subjects:", error));
   };
 
   const handleEdit = (subject) => {
     axios
-      .get(`http://localhost:8000/api/singleSubject/${subject._id}`)
+      .get(`https://learning-management-system-backend-348o.onrender.com/api/singleSubject/${subject._id}`)
       .then((response) => {
         const data = response.data;
         setEditingSubject(data._id);
@@ -45,7 +45,7 @@ function AllSubjects() {
   const handleDelete = (id) => {
     if (window.confirm("Are you sure you want to delete this subject?")) {
       axios
-        .delete(`http://localhost:8000/api/deleteSubject/${id}`)
+        .delete(`https://learning-management-system-backend-348o.onrender.com/api/deleteSubject/${id}`)
         .then(() => {
           alert("Subject deleted successfully");
           fetchSubjects();
@@ -67,7 +67,7 @@ function AllSubjects() {
 
   const handleUpdate = () => {
     axios
-      .put(`http://localhost:8000/api/updateSubject/${editingSubject}`, formData)
+      .put(`https://learning-management-system-backend-348o.onrender.com/api/updateSubject/${editingSubject}`, formData)
       .then(() => {
         alert("Subject updated successfully");
         setEditingSubject(null);
@@ -154,7 +154,7 @@ function AllSubjects() {
             onClick={() => navigate(`/fetchChapter/${subject._id}`)}
           >
             <img
-              src={`http://localhost:8000/subjects/${subject.thumbnail}`}
+              src={`https://learning-management-system-backend-348o.onrender.com/subjects/${subject.thumbnail}`}
               alt={subject.subjectName}
               className="subject-thumbnail"
             />

@@ -17,7 +17,7 @@ function AddSubject() {
 
   // Fetch categories on component mount
   useEffect(() => {
-    axios.get('http://localhost:8000/api/fetchCategory')
+    axios.get('https://learning-management-system-backend-348o.onrender.com/api/fetchCategory')
       .then(res => {
         setCategories(res.data);
       })
@@ -43,7 +43,7 @@ function AddSubject() {
   }
 
   try {
-    const res = await axios.get(`http://localhost:8000/api/singleCategory/${selectedId}`);
+    const res = await axios.get(`https://learning-management-system-backend-348o.onrender.com/api/singleCategory/${selectedId}`);
     const categoryObject = res.data;
 
     setFormData((prev) => ({
@@ -78,7 +78,7 @@ function AddSubject() {
     data.append('thumbnail', thumbnail);
 
     try {
-      const res = await axios.post('http://localhost:8000/api/addSubject', data, {
+      const res = await axios.post('https://learning-management-system-backend-348o.onrender.com/api/addSubject', data, {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
       setMessage(res.data.message);

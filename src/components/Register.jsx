@@ -45,7 +45,7 @@ function Register() {
         }
 
         try {
-            const res = await axios.post("http://localhost:8000/api/register", data, {
+            const res = await axios.post("https://learning-management-system-backend-348o.onrender.com/api/register", data, {
                 headers: { "Content-Type": "multipart/form-data" }
             });
             alert(res.data.message);

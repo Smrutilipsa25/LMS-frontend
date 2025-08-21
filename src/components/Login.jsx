@@ -31,7 +31,7 @@ function Login({ setRole }) {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        axios.post("http://localhost:8000/api/login", formData)
+        axios.post("https://learning-management-system-backend-348o.onrender.com/api/login", formData)
             .then(res => {
                 localStorage.setItem('id', res.data.id);
                 localStorage.setItem('name', res.data.name);

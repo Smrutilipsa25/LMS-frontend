@@ -19,7 +19,7 @@ function PurchaseVideo() {
 
     const fetchSubjectDetails = async () => {
         try {
-            const res = await axios.get(`http://localhost:8000/api/singleSubject/${subjectId}`);
+            const res = await axios.get(`https://learning-management-system-backend-348o.onrender.com/api/singleSubject/${subjectId}`);
             setSubject(res.data);
         } catch (err) {
             console.error('Error fetching subject details', err);
@@ -33,7 +33,7 @@ function PurchaseVideo() {
         }
         try {
             setLoading(true);
-            const res = await axios.post('http://localhost:8000/api/addPayment', {
+            const res = await axios.post('https://learning-management-system-backend-348o.onrender.com/api/addPayment', {
                 userId,
                 subjectId,
                 price: subject.price,
@@ -64,7 +64,7 @@ function PurchaseVideo() {
 
                     {/* Subject Thumbnail */}
                     <img
-                        src={`http://localhost:8000/subjects/${subject.thumbnail}`}
+                        src={`https://learning-management-system-backend-348o.onrender.com/subjects/${subject.thumbnail}`}
                         alt={subject.subjectName}
                         className="subject-thumbnail"
                     />

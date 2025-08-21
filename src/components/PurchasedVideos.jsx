@@ -11,7 +11,7 @@ function PurchasedVideos() {
     useEffect(() => {
         const fetchPurchasedVideos = async () => {
             try {
-                const res = await axios.get(`http://localhost:8000/api/purchasedVideos/${userId}`);
+                const res = await axios.get(`https://learning-management-system-backend-348o.onrender.com/api/purchasedVideos/${userId}`);
                 console.log("API Response:", res.data);
 
                 if (Array.isArray(res.data)) {

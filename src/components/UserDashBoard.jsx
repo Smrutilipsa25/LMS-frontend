@@ -22,7 +22,7 @@ function UserDashBoard() {
 
     const fetchSubjects = async () => {
         try {
-            const res = await axios.get('http://localhost:8000/api/fetchSubjects');
+            const res = await axios.get('https://learning-management-system-backend-348o.onrender.com/api/fetchSubjects');
             setSubjects(res.data);
         } catch (err) {
             console.error('Failed to load subjects', err);
@@ -31,7 +31,7 @@ function UserDashBoard() {
 
     const handleShowVideo = async (subjectId) => {
         const userId = localStorage.getItem('id');
-        const res = await axios.get(`http://localhost:8000/api/showVideos/${subjectId}/${userId}`);
+        const res = await axios.get(`https://learning-management-system-backend-348o.onrender.com/api/showVideos/${subjectId}/${userId}`);
 
         if (res.data.message === 'verified') {
             navigate(`/watchVideo/${subjectId}`);
@@ -42,7 +42,7 @@ function UserDashBoard() {
 
     const handlePurchase = async (subjectId) => {
         const userId = localStorage.getItem('id');
-        const res = await axios.get(`http://localhost:8000/api/fetchPurchaseVideo/${subjectId}/${userId}`);
+        const res = await axios.get(`https://learning-management-system-backend-348o.onrender.com/api/fetchPurchaseVideo/${subjectId}/${userId}`);
 
         if (res.data.message === 'pending') {
             alert('Payment is pending approval. Please wait.');
@@ -77,7 +77,7 @@ function UserDashBoard() {
             <div className="subject-grid">
                 {filteredSubjects.map((subj) => (
                     <div key={subj._id} className="subject-card">
-                        <img src={`http://localhost:8000/subjects/${subj.thumbnail}`} alt={subj.subjectName} />
+                        <img src={`https://learning-management-system-backend-348o.onrender.com/subjects/${subj.thumbnail}`} alt={subj.subjectName} />
                         <h3>{subj.subjectName}</h3>
                         <p>{subj.description}</p>
                         <p>₹ {subj.price}</p>

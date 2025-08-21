@@ -22,7 +22,7 @@ function Header({ role, setRole }) {
 
     useEffect(() => {
         if (role === "admin") {
-            axios.get("http://localhost:8000/api/approvePayment")
+            axios.get("https://learning-management-system-backend-348o.onrender.com/api/approvePayment")
                 .then((res) => {
                     setPendingCount(res.data.length || 0);
                 })
@@ -48,7 +48,7 @@ function Header({ role, setRole }) {
                     <>
                         {profilePic && (
                             <img
-                                src={`http://localhost:8000/profiles/${profilePic}`}
+                                src={`https://learning-management-system-backend-348o.onrender.com/profiles/${profilePic}`}
                                 alt="Profile"
                                 className="profile-pic"
                             />
@@ -72,7 +72,7 @@ function Header({ role, setRole }) {
                     <>
                         {profilePic && (
                             <img
-                                src={`http://localhost:8000/profiles/${profilePic}`}
+                                src={`https://learning-management-system-backend-348o.onrender.com/profiles/${profilePic}`}
                                 alt="Profile"
                                 className="profile-pic"
                             />

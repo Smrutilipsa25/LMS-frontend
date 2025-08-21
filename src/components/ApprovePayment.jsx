@@ -9,7 +9,7 @@ function ApprovePayment() {
 
     useEffect(() => {
         axios
-            .get("http://localhost:8000/api/approvePayment")
+            .get("https://learning-management-system-backend-348o.onrender.com/api/approvePayment")
             .then((res) => {
                 setPayments(Array.isArray(res.data) ? res.data : []);
                 setLoading(false);
@@ -86,7 +86,7 @@ function ApprovePayment() {
                                         className="btn approve"
                                         onClick={() => {
                                             axios
-                                                .put(`http://localhost:8000/api/approvePayment/${payment._id}`, { status: "verified" })
+                                                .put(`https://learning-management-system-backend-348o.onrender.com/api/approvePayment/${payment._id}`, { status: "verified" })
                                                 .then((res) => {
                                                     alert(res.data.message);
                                                     setPayments(
@@ -107,7 +107,7 @@ function ApprovePayment() {
                                         className="btn reject"
                                         onClick={() => {
                                             axios
-                                                .put(`http://localhost:8000/api/approvePayment/${payment._id}`, { status: "rejected" })
+                                                .put(`https://learning-management-system-backend-348o.onrender.com/api/approvePayment/${payment._id}`, { status: "rejected" })
                                                 .then((res) => {
                                                     alert(res.data.message);
                                                     setPayments(

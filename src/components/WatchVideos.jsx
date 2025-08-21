@@ -10,7 +10,7 @@ function WatchVideo() {
   useEffect(() => {
     if (subjectId) {
       axios
-        .get(`http://localhost:8000/api/watchVideo/${subjectId}`)
+        .get(`https://learning-management-system-backend-348o.onrender.com/api/watchVideo/${subjectId}`)
         .then((res) => {
           setChapters(res.data);
         })
@@ -38,8 +38,8 @@ function WatchVideo() {
           <p>{chapter.ChapterDescription}</p>
           <video
             className="video-player"
-            src={`http://localhost:8000/chapters/videos/${chapter.ChapterVideo}`}
-            poster={`http://localhost:8000/chapters/thumbnails/${chapter.ChapterThumbnail}`}
+            src={`https://learning-management-system-backend-348o.onrender.com/chapters/videos/${chapter.ChapterVideo}`}
+            poster={`https://learning-management-system-backend-348o.onrender.com/chapters/thumbnails/${chapter.ChapterThumbnail}`}
             muted
             preload="none"
             onMouseOver={(e) => e.target.play()}
