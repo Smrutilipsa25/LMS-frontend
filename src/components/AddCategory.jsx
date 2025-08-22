@@ -11,7 +11,7 @@ function AddCategory() {
 
     // Fetch all categories
     const fetchCategories = () => {
-        axios.get("https://learning-management-system-backend-348o.onrender.com/api/fetchCategory")
+        axios.get("http://localhost:8000/api/fetchCategory")
             .then(res => {
                 setCategories(res.data || []);
             })
@@ -34,7 +34,7 @@ function AddCategory() {
         }
 
         if (isEditing) {
-            axios.put(`https://learning-management-system-backend-348o.onrender.com/api/updateCategory/${editId}`, { categoryName: category })
+            axios.put(`http://localhost:8000/api/updateCategory/${editId}`, { categoryName: category })
                 .then(res => {
                     setMessage(res.data.message || "Category updated successfully!");
                     setCategory("");
@@ -47,7 +47,7 @@ function AddCategory() {
                     setMessage("Failed to update category.");
                 });
         } else {
-            axios.post("https://learning-management-system-backend-348o.onrender.com/api/addCategory", { categoryName: category })
+            axios.post("http://localhost:8000/api/addCategory", { categoryName: category })
                 .then(res => {
                     setMessage(res.data.message || "Category added successfully!");
                     setCategory("");
@@ -62,7 +62,7 @@ function AddCategory() {
 
     // Load a single category for editing
     const handleEdit = (id) => {
-        axios.get(`https://learning-management-system-backend-348o.onrender.com/api/singleCategory/${id}`)
+        axios.get(`http://localhost:8000/api/singleCategory/${id}`)
             .then(res => {
                 const data = res.data;
                 setCategory(data.categoryName);
@@ -78,7 +78,7 @@ function AddCategory() {
     // Delete a category
     const handleDelete = (id) => {
         if (window.confirm("Are you sure you want to delete this category?")) {
-            axios.delete(`https://learning-management-system-backend-348o.onrender.com/api/deleteCategory/${id}`)
+            axios.delete(`http://localhost:8000/api/deleteCategory/${id}`)
                 .then(res => {
                     setMessage(res.data.message || "Category deleted successfully.");
                     fetchCategories();
