@@ -36,7 +36,7 @@ function HomePage() {
             </section>
 
             <footer className="footer">
-                <p>&copy; {new Date().getFullYear()}  Learning Management System. Created By Miss Rupali Barik</p>
+                <p>&copy; {new Date().getFullYear()}  Learning Management System. Created By Dr Smrutiranjan Mallick</p>
             </footer>
         </div>
     );
